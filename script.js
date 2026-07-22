@@ -25,13 +25,28 @@ function renderToDo() {
 
 function createTodoItem(task) {
     let li = document.createElement("li");
-    li.textContent = task;
-
-    li.addEventListener("click", function () {
+    let span = document.createElement("span");
+    span.textContent = task + " "; 
+    let editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+    editBtn.addEventListener("click", function () {
+        let newText = prompt("Edit your task:", task);
+        if (newText !== null && newText !== "") {
+            const itemIndex = tasks.indexOf(task);
+            tasks[itemIndex] = newText;
+            renderToDo();
+        }
+    });
+    let deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", function () {
         const itemIndex = tasks.indexOf(task);
         tasks.splice(itemIndex, 1);
         renderToDo();
     });
+    li.appendChild(span);
+    li.appendChild(editBtn);
+    li.appendChild(deleteBtn);
     return li;
 }
 
